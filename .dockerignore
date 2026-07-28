@@ -1,0 +1,16 @@
+# Do not send the ROS workspace, build outputs, logs, or local data as Docker
+# build context.
+src/
+build/
+install/
+log/
+mujoco-*/
+validation*/
+lidar_odometry_validation*/
+
+.git/
+.codex/
+.agents/
+.vscode/
+
+*.mcap
