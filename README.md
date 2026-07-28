@@ -30,7 +30,7 @@ From the repository root:
 ```bash
 docker build \
   -t payload_transportation_kilted:latest \
-  --build-arg USERNAME=devuser \
+  --build-arg USERNAME="$(id -un)" \
   --build-arg USER_UID="$(id -u)" \
   --build-arg USER_GID="$(id -g)" \
   -f .devcontainer/Dockerfile \
@@ -51,7 +51,7 @@ Add this function to your shell config, for example `~/.bashrc`.
 payload_transportation_kilted_up() {
   local IMG="${PAYLOAD_IMAGE:-payload_transportation_kilted:latest}"
   local NAME="${PAYLOAD_CONTAINER_NAME:-payload_transportation_kilted_dev}"
-  local CONTAINER_USER="${PAYLOAD_CONTAINER_USER:-devuser}"
+  local CONTAINER_USER="${PAYLOAD_CONTAINER_USER:-$(id -un)}"
 
   local HOST_WS="${PAYLOAD_HOST_WS:-$PWD}"
   local CONT_WS="${PAYLOAD_CONT_WS:-/home/${CONTAINER_USER}/payload_transportation_ws_kilted}"
@@ -137,7 +137,8 @@ cd /home/fer/PHD_RESEARCH/payload_transportation_ws_kilted
 payload_transportation_kilted_up
 ```
 
-To override defaults:
+This matches the original local setup when the image is built by user `fer`.
+To force those exact values from any shell:
 
 ```bash
 PAYLOAD_CONTAINER_USER=fer \
