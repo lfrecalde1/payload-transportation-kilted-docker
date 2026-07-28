@@ -1,0 +1,22 @@
+# Keep this repository limited to Docker/devcontainer configuration.
+# Ignore everything by default, then allow only the files needed to share it.
+/*
+/.*
+
+!/.gitignore
+!/.dockerignore
+!/README.md
+!/.devcontainer/
+!/.devcontainer/Dockerfile
+!/.devcontainer/devcontainer.json
+
+# Explicitly exclude ROS workspace/source/generated outputs and local data.
+/src/
+/build/
+/install/
+/log/
+/mujoco-*/
+/validation*/
+/lidar_odometry_validation*/
+
+*.mcap
